@@ -67,7 +67,7 @@ sysinfo.txt
 # Mono auto generated files
 mono_crash.*
 
-.idea
+.idea/
 # Builds
 *.apk
 *.aab
