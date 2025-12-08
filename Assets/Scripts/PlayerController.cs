@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
  // Rigidbody of the player.
  private Rigidbody rb; 
 
+
  // Variable to keep track of collected "PickUp" objects.
  private int count;
 
@@ -17,6 +18,14 @@ public class PlayerController : MonoBehaviour
  // Speed at which the player moves.
  public float speed = 0;
 
+
+// Changing scale
+ public Vector3 scaleChanging = new Vector3(0.5f, 0.5f, 0.5f);
+ public Vector3 vecteurScaleMax = new Vector3(2f, 2f, 2f); 
+ public Vector3 vecteurScaleMin = new Vector3(1f, 1f, 1f);
+
+ private bool isSizeIncreasing = false; 
+ 
  // UI text component to display count of "PickUp" objects collected.
  public TextMeshProUGUI countText;
 
@@ -48,7 +57,17 @@ public class PlayerController : MonoBehaviour
  // Store the X and Y components of the movement.
         movementX = movementVector.x; 
         movementY = movementVector.y; 
+
+
     }
+
+
+       private void Update() {
+              if (Keyboard.current.spaceKey.wasPressedThisFrame && transform.localScale.x == 1.0f)
+              {
+                     isSizeIncreasing = true;
+              }
+       }
 
  // FixedUpdate is called once per fixed frame-rate frame.
  private void FixedUpdate() 
@@ -58,6 +77,28 @@ public class PlayerController : MonoBehaviour
 
  // Apply force to the Rigidbody to move the player.
         rb.AddForce(movement * speed); 
+
+        // Check if the spacebar is pressed
+     
+
+       if(isSizeIncreasing){
+              if(transform.localScale.x >= vecteurScaleMax.x){
+                     transform.localScale = vecteurScaleMax;
+                     isSizeIncreasing = false;
+              }
+              else {
+                     transform.localScale += scaleChanging;
+              }
+       }
+       else {
+              if(transform.localScale.x <= vecteurScaleMin.x){
+                     transform.localScale = vecteurScaleMin;
+              }
+              else {
+                     transform.localScale -= scaleChanging;
+              }
+       }
+
     }
 
  
@@ -73,9 +114,14 @@ public class PlayerController : MonoBehaviour
             count = count + 1;
 
  // Update the count display.
-            SetCountText();
-        }
+            SetCountText();        }
     }
+
+    void OnTriggerExit(Collider other)
+{
+       transform.localScale = new Vector3(1f, 1f, 1f); 
+
+}
 
  // Function to update the displayed count of "PickUp" objects collected.
  void SetCountText() 
