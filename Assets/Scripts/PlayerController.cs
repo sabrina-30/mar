@@ -7,7 +7,9 @@ public class PlayerController : MonoBehaviour
  // Rigidbody of the player.
  private Rigidbody rb; 
 
-
+ public float basePlayerSpeed = 5f;
+ 
+ private float speedUpPlayerSpeed = 8f;
  // Variable to keep track of collected "PickUp" objects.
  private int count;
 
@@ -20,9 +22,9 @@ public class PlayerController : MonoBehaviour
 
 
 // Changing scale
- public Vector3 scaleChanging = new Vector3(0.5f, 0.5f, 0.5f);
- public Vector3 vecteurScaleMax = new Vector3(2f, 2f, 2f); 
- public Vector3 vecteurScaleMin = new Vector3(1f, 1f, 1f);
+ private Vector3 scaleChanging = new Vector3(0.2f, 0.2f, 0.2f);
+ private Vector3 vecteurScaleMax = new Vector3(2f, 2f, 2f); 
+ private Vector3 vecteurScaleMin = new Vector3(1f, 1f, 1f);
 
  private bool isSizeIncreasing = false; 
  
