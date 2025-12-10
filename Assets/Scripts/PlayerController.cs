@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
        // UI object to display winning text.
        public GameObject winTextObject;
 
+       
+
        // Variable to keep track of collected "PickUp" objects.
        private int count;
 
@@ -37,6 +39,7 @@ public class PlayerController : MonoBehaviour
        private Vector3 vectorScaleMin = new Vector3(1f, 1f, 1f);
        private bool isSizeIncreasing = false; 
 
+       private bool onGround = false;
  
 
        // Start is called before the first frame update.
@@ -168,10 +171,21 @@ public class PlayerController : MonoBehaviour
                      winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
 
               }
+              onGround = true;
        }
 
+
+      // private void OnCollisionStay(Collision collisionInfo) {
+              
+       //}
+       
+       void OnCollisionExit(Collision other){
+              onGround= false;
+       }
+
+
        private void handleJump(){
-              if(Keyboard.current.vKey.wasPressedThisFrame){ // Ajouter verif si au sol
+              if(Keyboard.current.vKey.wasPressedThisFrame && onGround){ // Ajouter verif si au sol
                      Vector3 jumpForceVector = new Vector3 (0.0f, jumpForce, 0.0f);
                      rigidBody.AddForce(jumpForceVector);
               }
