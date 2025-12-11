@@ -13,7 +13,10 @@ public class PlayerController : MonoBehaviour
        // UI object to display winning text.
        public GameObject winTextObject;
 
-       
+       public Transform cameraTransform;
+
+       private InputAction jumpAction;
+       private InputAction attackAction;
 
        // Variable to keep track of collected "PickUp" objects.
        private int count;
@@ -55,6 +58,10 @@ public class PlayerController : MonoBehaviour
 
               // Initially set the win text to be inactive.
               winTextObject.SetActive(false);
+
+              jumpAction = InputSystem.actions.FindAction("Jump");
+              attackAction = InputSystem.actions.FindAction("Attack");
+              
        }
 
 
@@ -70,7 +77,7 @@ public class PlayerController : MonoBehaviour
 
 
        private void Update() {
-              if (Keyboard.current.spaceKey.wasPressedThisFrame && transform.localScale.x == 1.0f){
+              if (attackAction.WasPressedThisFrame() && transform.localScale.x == 1.0f){
                      isSizeIncreasing = true;
               }
               handleJump();
@@ -80,8 +87,11 @@ public class PlayerController : MonoBehaviour
        // FixedUpdate is called once per fixed frame-rate frame.
        private void FixedUpdate() {
               // Create a 3D movement vector using the X and Y inputs.
-              Vector3 movement = new Vector3 (movementX, 0.0f, movementY);
+              Vector3 movement = new(movementX, 0.0f, movementY);
+              movement = cameraTransform.rotation * movement;
 
+
+              print  (cameraTransform.rotation);
               // Apply force to the Rigidbody to move the player.
               handleSpeedPowerUp();
 
@@ -185,7 +195,7 @@ public class PlayerController : MonoBehaviour
 
 
        private void handleJump(){
-              if(Keyboard.current.vKey.wasPressedThisFrame && onGround){ // Ajouter verif si au sol
+              if(jumpAction.WasPressedThisDynamicUpdate() && onGround){ // Ajouter verif si au sol
                      Vector3 jumpForceVector = new Vector3 (0.0f, jumpForce, 0.0f);
                      rigidBody.AddForce(jumpForceVector);
               }
