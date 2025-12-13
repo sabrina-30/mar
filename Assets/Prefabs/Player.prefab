@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 3633984007743215593}
   - component: {fileID: 228820348274051609}
   - component: {fileID: 4494851070279802945}
-  - component: {fileID: 3922757468376345271}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -181,19 +180,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   countText: {fileID: 0}
   winTextObject: {fileID: 0}
+  cameraTransform: {fileID: 0}
   basePlayerSpeedForce: 20
   speedForceWithSpeedPowerUp: 35
   speedPowerDuration: 250
   jumpForce: 1000
---- !u!75 &3922757468376345271
-ConstantForce:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3176959431672031480}
-  m_Enabled: 1
-  m_Force: {x: 0, y: -30, z: 0}
-  m_RelativeForce: {x: 0, y: 0, z: 0}
-  m_Torque: {x: 0, y: 0, z: 0}
-  m_RelativeTorque: {x: 0, y: 0, z: 0}
