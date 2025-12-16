@@ -3330,12 +3330,6 @@ Transform:
   - {fileID: 961739753}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1218868086 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3176959431672031480, guid: c68c8e44cecfa394daefab7ccb899fef,
-    type: 3}
-  m_PrefabInstance: {fileID: 7565558247189068823}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1253796091
 GameObject:
   m_ObjectHideFlags: 0
@@ -3490,12 +3484,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1785883463}
-  remainingDistance: 5
+  objThrowRadius: 9
   throwingObjectPrefab: {fileID: 3423320936297663307, guid: 234281d228d460e4eb57d781b0266533,
     type: 3}
   throwingForce: 50
   remainningTime: 1
-  distanceFromEnemy: {x: 0.6, y: 0.2, z: 1}
+  localThrownObjSpanwPos: {x: 0.6, y: 0.2, z: 1}
   enemyBody: {fileID: 903183028}
 --- !u!114 &1262071154
 MonoBehaviour:
@@ -5157,18 +5151,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 7565558247189068823}
   m_PrefabAsset: {fileID: 0}
---- !u!75 &1785883470
-ConstantForce:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1218868086}
-  m_Enabled: 1
-  m_Force: {x: 0, y: -16, z: 0}
-  m_RelativeForce: {x: 0, y: 0, z: 0}
-  m_Torque: {x: 0, y: 0, z: 0}
-  m_RelativeTorque: {x: 0, y: 0, z: 0}
 --- !u!1 &1789604079
 GameObject:
   m_ObjectHideFlags: 0
@@ -6648,6 +6630,11 @@ PrefabInstance:
       propertyPath: m_CollisionDetection
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4298297879233405546, guid: c68c8e44cecfa394daefab7ccb899fef,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: countText
@@ -6655,44 +6642,14 @@ PrefabInstance:
       objectReference: {fileID: 1071613543}
     - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
-      propertyPath: jumpForce
-      value: 600
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
-        type: 3}
-      propertyPath: baseAirDrag
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
-        type: 3}
       propertyPath: winTextObject
       value: 
       objectReference: {fileID: 1493773606}
     - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
-      propertyPath: baseGroundDrag
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
-        type: 3}
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 961739753}
-    - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
-        type: 3}
-      propertyPath: baseAirSpeedForce
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
-        type: 3}
-      propertyPath: baseGroundSpeedForce
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494851070279802945, guid: c68c8e44cecfa394daefab7ccb899fef,
-        type: 3}
-      propertyPath: basePlayerSpeedForce
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 5539117940535173219, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -6746,11 +6703,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3176959431672031480, guid: c68c8e44cecfa394daefab7ccb899fef,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1785883470}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c68c8e44cecfa394daefab7ccb899fef, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
