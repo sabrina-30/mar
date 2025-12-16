@@ -1,11 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class GizmoShapesUtility
 {
    private const float GIZMO_DISK_THICKNESS = 0.00f;
-   
+
    public static void GizmoDrawWireDisk(Vector3 position, float radius, Color color)
    {
       Color oldColor = Gizmos.color;
@@ -16,4 +15,16 @@ public class GizmoShapesUtility
       Gizmos.matrix = oldMatrix;
       Gizmos.color = oldColor;
    }
+
+   public static void DrawWireDisk(Vector3 position, float radius, Color color)
+   {
+      Color memorizeColor = Handles.color;
+      Handles.color = color;
+      Handles.DrawWireDisc(position, Vector3.up, radius);
+      Handles.color = memorizeColor;
+   }
+
+
+   
+
 }
