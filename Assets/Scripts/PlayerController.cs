@@ -60,6 +60,10 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update.
     void Start()
     {
+
+        InitDebugVariables();
+
+
         // Get and store the Rigidbody component attached to the player.
         rigidBody = GetComponent<Rigidbody>();
 
@@ -226,14 +230,25 @@ public class PlayerController : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        Gizmos.color = Color.red;
-        Gizmos.DrawSphere(transform.position + (Vector3.down * 0.13f), 0.45f);
+        if (onGround)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawSphere(transform.position + (Vector3.down * 0.13f), 0.45f);
 
 
-        Gizmos.color = Color.red;
-        Gizmos.DrawLine(transform.position, (movementRotatedWithNormalDebug * 5) + transform.position);
-
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(transform.position, (movementRotatedWithNormalDebug * 5) + transform.position);
+        }
     }
+
+    private void InitDebugVariables()
+    {
+        movementRotatedWithNormalDebug = transform.position;
+    }
+
+
+
+
 
 
     void OnTriggerExit(Collider other)
@@ -295,8 +310,5 @@ public class PlayerController : MonoBehaviour
         }
         //onGround = true;
     }
-
-
-
 
 }

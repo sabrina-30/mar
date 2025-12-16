@@ -8,45 +8,36 @@ using UnityEngine.Events;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(Cam360Mode))]
+[RequireComponent(typeof(CamOneDirectionMode))]
 public class CameraController : MonoBehaviour
 {
    // Reference to the player GameObject.
    public Transform trackedObject;
 
-   private Vector3 offset;
+   private Cam360Mode Cam360ModeScriptPrivate;
 
-   private Cam360Mode CamMode360ScriptPrivate;
+   private CamOneDirectionMode CamOneDirectionScript;
 
    void Awake()
    {
-      CamMode360ScriptPrivate = GetComponent<Cam360Mode>();
+      Cam360ModeScriptPrivate = GetComponent<Cam360Mode>();
+      CamOneDirectionScript = GetComponent<CamOneDirectionMode>();
    }
 
 
    // Start is called before the first frame update.
    void Start()
    {
-      CamMode360ScriptPrivate.InitMode(trackedObject);
-
-      offset = transform.position - trackedObject.position;
-      
+      //CamMode360ScriptPrivate.InitMode(trackedObject);
+      CamOneDirectionScript.InitMode(trackedObject);
    }
 
    // LateUpdate is called once per frame after all Update functions have been completed.
    void LateUpdate()
    {
-      // Maintain the same offset between the camera and player throughout the game.
-      //transform.position = player.transform.position + offset; 
-
-      //Comprendre ce code et refaire les calculs
-      //ahead.transform.position = trackedObject.position;  //+ trackedObject.forward * (maxDistance * 0.25f);
-
-      CamMode360ScriptPrivate.CamUpdate360Mode(in trackedObject);
-
+      //CamMode360ScriptPrivate.CamUpdate360Mode(in trackedObject);
+      CamOneDirectionScript.CamUpdateOneDirectionMode(in trackedObject);
    }
 
-   private void CamUpdateStaticMode()
-   {
-      transform.position = trackedObject.position + offset;
-   }
+
 }

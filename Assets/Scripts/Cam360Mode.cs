@@ -10,24 +10,24 @@ public class Cam360Mode : MonoBehaviour
 
     //Force pour que la position fluide suive la position cible
     [Range(2, 20)]
-    public float smoothPositionBaseForce = 5f;
+    public float smoothPositionBaseForce;
 
     [Range(2, 20)]
-    public float baseMoveForce = 5f;
+    public float baseMoveForce;
 
     [Range(2, 20)]
-    public float minHorizontalDistFromTarget = 3f;
+    public float minHorizontalDistFromTarget;
 
     [Range(2, 20)]
-    public float maxHorizontalDistFromTarget = 10f;
+    public float maxHorizontalDistFromTarget;
 
     [Range(2, 20)]
-    public float maxVerticalPosFromTarget = 6f;
+    public float maxVerticalPosFromTarget;
 
     [Range(2, 20)]
-    public float minVerticalPosFromTarget = 3f;
+    public float minVerticalPosFromTarget;
 
-    private float currentDistance = 0f;
+    private float currentDistance;
     private Vector3 trackedObjectSmoothPosition;
 
 
@@ -38,12 +38,17 @@ public class Cam360Mode : MonoBehaviour
 
     public void CamUpdate360Mode(in Transform trackedObject)
     {
-        Vector3 trackedObjPosSameHeightAsCam = new(trackedObject.position.x, transform.position.y, trackedObject.position.z);
+        UpdateHorizontalTracking(trackedObject);
+        UpdateVerticalTracking(trackedObject);
+        UpdateTrackedObjectSmoothPosition(trackedObject);
+        transform.LookAt(trackedObjectSmoothPosition);
+    }
 
+    private void UpdateHorizontalTracking(in Transform trackedObject)
+    {
+        Vector3 trackedObjPosSameHeightAsCam = new(trackedObject.position.x, transform.position.y, trackedObject.position.z);
         currentDistance = Vector3.Distance(transform.position, trackedObjPosSameHeightAsCam);
 
-
-        // Suivi horizontal de la cible
         if (currentDistance > maxHorizontalDistFromTarget)
         {
             float diffBetweenCurrDistAndMaxDist = MathF.Abs(maxHorizontalDistFromTarget - currentDistance);
@@ -54,8 +59,11 @@ public class Cam360Mode : MonoBehaviour
             float diffBetweenCurrDistAndMinDist = MathF.Abs(minHorizontalDistFromTarget - currentDistance);
             transform.position = MoveAway(transform.position, trackedObjPosSameHeightAsCam, baseMoveForce * diffBetweenCurrDistAndMinDist * Time.deltaTime);
         }
+    }
 
-        // Suivi vertical de la cible
+
+    private void UpdateVerticalTracking(in Transform trackedObject)
+    {
         float camPosY = transform.position.y;
         float trackedObjectY = trackedObject.position.y;
 
@@ -71,11 +79,15 @@ public class Cam360Mode : MonoBehaviour
             float diffBetweenCurrYPosAndMinPos = MathF.Abs(minVerticalPosFromTarget - currVerticalDistance);
             transform.position = Vector3.MoveTowards(transform.position, transform.position + Vector3.up, baseMoveForce * diffBetweenCurrYPosAndMinPos * Time.deltaTime);
         }
+    }
 
+
+    private void UpdateTrackedObjectSmoothPosition(in Transform trackedObject)
+    {
         float trackedObjectDistToSmoothPos = Vector3.Distance(trackedObjectSmoothPosition, trackedObject.position);
         trackedObjectSmoothPosition = Vector3.MoveTowards(trackedObjectSmoothPosition, trackedObject.position, smoothPositionBaseForce * trackedObjectDistToSmoothPos * Time.deltaTime);
-        transform.LookAt(trackedObjectSmoothPosition);
     }
+
 
     private Vector3 MoveAway(Vector3 current, Vector3 target, float maxDistanceDelta)
     {
