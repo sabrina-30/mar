@@ -11,6 +11,17 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(CamOneDirectionMode))]
 public class CameraController : MonoBehaviour
 {
+
+
+   public enum CameraMode
+   {
+      CAM_MODE_360,
+      CAM_MODE_ONE_DIRECTION
+   }
+
+
+   public CameraMode cameraMode = CameraMode.CAM_MODE_ONE_DIRECTION;
+
    // Reference to the player GameObject.
    public Transform trackedObject;
 
@@ -35,8 +46,12 @@ public class CameraController : MonoBehaviour
    // LateUpdate is called once per frame after all Update functions have been completed.
    void LateUpdate()
    {
-      //CamMode360ScriptPrivate.CamUpdate360Mode(in trackedObject);
-      CamOneDirectionScript.CamUpdateOneDirectionMode(in trackedObject);
+      if (trackedObject)
+      {
+         //CamMode360ScriptPrivate.CamUpdate360Mode(in trackedObject);
+         CamOneDirectionScript.CamUpdateOneDirectionMode(in trackedObject);
+      }
+
    }
 
 

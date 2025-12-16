@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     // UI object to display winning text.
     public GameObject winTextObject;
 
-    public Transform cameraTransform;
+    private Transform cameraTransform;
 
     private InputAction jumpAction;
     private InputAction attackAction;
@@ -50,16 +50,18 @@ public class PlayerController : MonoBehaviour
     private Vector3 vectorScaleMin = new(1f, 1f, 1f);
     private bool isSizeIncreasing = false;
 
+
     private bool onGround = false;
-
-
     private RaycastHit groundRaycastHit = new();
 
+
+    
     private Vector3 movementRotatedWithNormalDebug;
 
     // Start is called before the first frame update.
     void Start()
     {
+        cameraTransform = GameObject.FindGameObjectWithTag("MainCamera").transform;
 
         InitDebugVariables();
 

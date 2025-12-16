@@ -2917,6 +2917,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c74871a7bad3b46a7d34812e8e631d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cameraMode: 1
   trackedObject: {fileID: 1785883463}
 --- !u!114 &961739755
 MonoBehaviour:
@@ -2949,8 +2950,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   smoothPositionBaseForce: 5
-  camDistRelToTrackedObjectSmoothPos: 11
-  camHeightRelToTrackedObejctSmoothPos: 8
+  camDistRelToTrackedObjectSmoothPos: 8.11
+  camHeightRelToTrackedObejctSmoothPos: 5.69
 --- !u!1 &1065693267
 GameObject:
   m_ObjectHideFlags: 0
@@ -5375,7 +5376,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 0.95
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -6748,6 +6749,16 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 961739752}
+    - target: {fileID: 611811039115483113, guid: c68c8e44cecfa394daefab7ccb899fef,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 863990917777755469, guid: c68c8e44cecfa394daefab7ccb899fef,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3176959431672031480, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: m_Name
@@ -6798,6 +6809,11 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 961739753}
+    - target: {fileID: 4749077989974211639, guid: c68c8e44cecfa394daefab7ccb899fef,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5539117940535173219, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: m_LocalPosition.x
