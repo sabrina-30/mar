@@ -1578,7 +1578,7 @@ Transform:
   m_GameObject: {fileID: 565256014}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 6.07}
+  m_LocalPosition: {x: -3.05, y: 0, z: 6.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2193,96 +2193,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 846065626}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &857503645
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 857503646}
-  - component: {fileID: 857503649}
-  - component: {fileID: 857503648}
-  - component: {fileID: 857503647}
-  m_Layer: 0
-  m_Name: EnemySpike
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &857503646
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 857503645}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 6.07}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1799157879}
-  m_Father: {fileID: 1454655622}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &857503647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 857503645}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65c278cfb1205dc4b91198e6e5ee4d38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 1785883463}
-  objThrowRadius: 9
-  throwingObjectPrefab: {fileID: 3423320936297663307, guid: 234281d228d460e4eb57d781b0266533,
-    type: 3}
-  throwingForce: 50
-  remainningTime: 1
-  localThrownObjSpanwPos: {x: 0.6, y: 0.2, z: 1}
-  enemyBody: {fileID: 1799157878}
---- !u!114 &857503648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 857503645}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce46e464c463ea94d8a52d64766d5851, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 1785883463}
---- !u!195 &857503649
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 857503645}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.4
-  m_Speed: 1
-  m_Acceleration: 10
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 1
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 1
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &886735606
 GameObject:
   m_ObjectHideFlags: 0
@@ -4432,7 +4342,7 @@ Transform:
   m_Children:
   - {fileID: 565256015}
   - {fileID: 1262071152}
-  - {fileID: 857503646}
+  - {fileID: 1799157879}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1464750767
@@ -5360,8 +5270,10 @@ GameObject:
   - component: {fileID: 1799157882}
   - component: {fileID: 1799157881}
   - component: {fileID: 1799157880}
+  - component: {fileID: 1799157883}
+  - component: {fileID: 1799157884}
   m_Layer: 0
-  m_Name: EnemyBody
+  m_Name: EnemySpikeTurle
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5375,12 +5287,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1799157878}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 0.5}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: -6.09, y: 0.5, z: 4.2}
+  m_LocalScale: {x: 1, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 857503646}
+  m_Father: {fileID: 1454655622}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1799157880
 BoxCollider:
@@ -5453,6 +5365,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1799157878}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!195 &1799157883
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799157878}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1
+  m_BaseOffset: 0.5
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &1799157884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799157878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632335813c24bd54fa701ffa4aeb58d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackZoneHorizontalRadius: 3.19
 --- !u!1 &1803529805
 GameObject:
   m_ObjectHideFlags: 0
@@ -6806,6 +6753,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3176959431672031480, guid: c68c8e44cecfa394daefab7ccb899fef,
+        type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 3633984007743215593, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: m_Drag
@@ -6849,17 +6801,17 @@ PrefabInstance:
     - target: {fileID: 5539117940535173219, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.92
+      value: -6.37
       objectReference: {fileID: 0}
     - target: {fileID: 5539117940535173219, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.37
+      value: 0.56
       objectReference: {fileID: 0}
     - target: {fileID: 5539117940535173219, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.51
+      value: -6.65
       objectReference: {fileID: 0}
     - target: {fileID: 5539117940535173219, guid: c68c8e44cecfa394daefab7ccb899fef,
         type: 3}
