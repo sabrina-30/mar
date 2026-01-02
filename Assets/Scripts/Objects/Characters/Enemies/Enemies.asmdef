@@ -1,8 +1,8 @@
 {
     "name": "ad_Enemies",
-    "rootNamespace": "",
+    "rootNamespace": "enemies",
     "references": [
-        "ad_GizmoUtilities"
+        "Utils"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,0 +1,17 @@
+{
+    "name": "SpikeTurtle",
+    "rootNamespace": "",
+    "references": [
+        "ad_GizmoUtilities",
+        "Utils"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

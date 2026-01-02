@@ -24,7 +24,20 @@ public class GizmoShapesUtility
       Handles.color = memorizeColor;
    }
 
+   public static void DrawWireFieldOfSight(in Transform transform, float sightZoneRadius, float sightZoneAngle, Color color)
+   {
+      Vector3 sightZoneRadiusVector = new(0f, 0f, sightZoneRadius);
+      Vector3 sightZoneLeftEdge = transform.position + (transform.rotation * Quaternion.Euler(new(0, -sightZoneAngle / 2, 0)) * sightZoneRadiusVector);
+      Vector3 sightZoneRightEdge = transform.position + (transform.rotation * Quaternion.Euler(new(0, sightZoneAngle / 2, 0)) * sightZoneRadiusVector);
 
-   
+      Color memorizeColor = Gizmos.color;
+      Gizmos.color = color;
+
+      Gizmos.DrawLine(transform.position, sightZoneLeftEdge);
+      Gizmos.DrawLine(transform.position, sightZoneRightEdge);
+
+      Gizmos.color = memorizeColor;
+   }
+
 
 }

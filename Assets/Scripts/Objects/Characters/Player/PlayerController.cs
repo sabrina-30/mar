@@ -1,30 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Collections.Generic;
+using System;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
-    // Rigidbody of the player.
-    private Rigidbody rigidBody;
 
-    // UI text component to display count of "PickUp" objects collected.
-    public TextMeshProUGUI countText;
-
-    // UI object to display winning text.
-    public GameObject winTextObject;
-
-    private Transform cameraTransform;
-
-    private InputAction jumpAction;
-    private InputAction attackAction;
-
-    // Variable to keep track of collected "PickUp" objects.
-    private int count;
-
-    // Movement along X and Y axes.
-    private float movementX;
-    private float movementY;
 
     // Valeurs de configurations
 
@@ -54,9 +37,43 @@ public class PlayerController : MonoBehaviour
     private bool onGround = false;
     private RaycastHit groundRaycastHit = new();
 
-
-    
     private Vector3 movementRotatedWithNormalDebug;
+
+
+    private enum Weight
+    {
+        NORMAL,
+        HEAVY
+    }
+
+    private Weight weight;
+
+    // Rigidbody of the player.
+    private Rigidbody rigidBody;
+
+    // UI text component to display count of "PickUp" objects collected.
+    //public TextMeshProUGUI countText;
+
+    // UI object to display winning text.
+    //public GameObject winTextObject;
+
+    private Transform cameraTransform;
+
+    private InputAction jumpAction;
+    private InputAction attackAction;
+    private InputAction debugToggleHeavyAction;
+
+    // Variable to keep track of collected "PickUp" objects.
+    private int count;
+
+    // Movement along X and Y axes.
+    private float movementX;
+    private float movementY;
+
+    public Renderer bodyMeshRenderer;
+
+    public Material materialBodyNormal;
+    public Material materialBodyHeavy;
 
     // Start is called before the first frame update.
     void Start()
@@ -75,12 +92,40 @@ public class PlayerController : MonoBehaviour
         SetCountText();
 
         // Initially set the win text to be inactive.
-        winTextObject.SetActive(false);
+        // winTextObject.SetActive(false);
 
         jumpAction = InputSystem.actions.FindAction("Jump");
         attackAction = InputSystem.actions.FindAction("Attack");
+        debugToggleHeavyAction = InputSystem.actions.FindAction("DebugToggleHeavy");
 
         movementRotatedWithNormalDebug = transform.position;
+
+        weight = Weight.NORMAL;
+        RetrieveBodyRendererFromCode();
+    }
+
+
+    //TODO: trouver un moyen de changer le materiaux de kirby en jeu
+    private void RetrieveBodyRendererFromCode()
+    {
+        
+        Renderer[] childrenRenderers = GetComponentsInChildren<Renderer>();
+
+        // Cherche le MeshRenderer dont le nom de l'objet associe est "KirbyBody"
+        for (int index = 0; index < childrenRenderers.Length; index++)
+        {
+            GameObject childObject = transform.GetChild(index).gameObject;
+            if (childObject.name.StartsWith("KirbyBody"))
+            {
+                bodyMeshRenderer = childObject.GetComponent<Renderer>();
+                Debug.Log("Kirby object for body found, name : " + bodyMeshRenderer.gameObject.name);
+                return;
+            }
+
+        }
+        Debug.LogError("Echec init obj Kirby : L'objet Kirby n'a pas d'objet enfant nomme 'KirbyBody'.");
+        Destroy(this);
+
     }
 
 
@@ -99,6 +144,7 @@ public class PlayerController : MonoBehaviour
     {
         HandleJump();
         HandleGrowAttack();
+        HandleDebugFeatures();
     }
 
 
@@ -113,7 +159,7 @@ public class PlayerController : MonoBehaviour
         UpdateSpeedPowerUp();
         UpdateHorizontalMovement();
         UpdateGrowAttack();
-        
+
     }
 
 
@@ -230,7 +276,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void OnDrawGizmos()
+    void OnDrawGizmosSelected()
     {
         if (onGround)
         {
@@ -249,7 +295,37 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    private void HandleDebugFeatures()
+    {
+        DebugHeavy();
+    }
 
+    private void DebugHeavy()
+    {
+        if (debugToggleHeavyAction.WasPressedThisFrame())
+        {
+            Debug.Log("DebugToggleHeavyAction pressed");
+            ToggleWeight();
+        }
+    }
+
+    private void ToggleWeight()
+    {
+        if (weight == Weight.NORMAL)
+        {
+            for(int i = 0; i < bodyMeshRenderer.materials.Length; i++)
+            {
+             bodyMeshRenderer.materials[i] = materialBodyHeavy;    
+            }
+            
+            weight = Weight.HEAVY;
+        }
+        else
+        {
+            bodyMeshRenderer.materials[0] = materialBodyNormal;
+            weight = Weight.NORMAL;
+        }
+    }
 
 
 
@@ -263,13 +339,13 @@ public class PlayerController : MonoBehaviour
     void SetCountText()
     {
         // Update the count text with the current count.
-        countText.text = "Count: " + count.ToString();
+        // countText.text = "Count: " + count.ToString();
 
         // Check if the count has reached or exceeded the win condition.
         if (count >= 9)
         {
             // Display the win text.
-            winTextObject.SetActive(true);
+            //     winTextObject.SetActive(true);
 
             // Destroy the enemy GameObject.
             Destroy(GameObject.FindGameObjectWithTag("Enemy"));
@@ -306,8 +382,8 @@ public class PlayerController : MonoBehaviour
             Destroy(gameObject);
 
             // Update the winText to display "You Lose!"
-            winTextObject.gameObject.SetActive(true);
-            winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
+            // winTextObject.gameObject.SetActive(true);
+            // winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
 
         }
         //onGround = true;

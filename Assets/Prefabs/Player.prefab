@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611811039115483113}
-  m_Mesh: {fileID: -4127627345177191062, guid: 9dc363c0b9cc39440acfbafb70fc60ab, type: 3}
+  m_Mesh: {fileID: 8582905305523779762, guid: 9dc363c0b9cc39440acfbafb70fc60ab, type: 3}
 --- !u!23 &511980886842996745
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -123,7 +123,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 863990917777755469}
-  m_Mesh: {fileID: 8256323513488306576, guid: 9dc363c0b9cc39440acfbafb70fc60ab, type: 3}
+  m_Mesh: {fileID: -720204248611713933, guid: 9dc363c0b9cc39440acfbafb70fc60ab, type: 3}
 --- !u!23 &8506110228488537062
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -251,9 +251,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!114 &228820348274051609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,9 +297,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e80df36e1ca68af439b34019fc6bf23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  countText: {fileID: 0}
-  winTextObject: {fileID: 0}
-  cameraTransform: {fileID: 0}
   baseAirSpeedForce: 10
   baseAirDrag: 0
   baseGroundDrag: 1
@@ -307,6 +304,9 @@ MonoBehaviour:
   speedForceWithSpeedPowerUp: 35
   speedPowerDuration: 250
   jumpForce: 600
+  bodyMeshRenderer: {fileID: 8506110228488537062}
+  materialBodyNormal: {fileID: 2100000, guid: 01160fda738696345b948c5ffbdf16d5, type: 2}
+  materialBodyHeavy: {fileID: 2100000, guid: 9bc11635907dbd64e90ac06abf09bc5b, type: 2}
 --- !u!75 &1197450041267823030
 ConstantForce:
   m_ObjectHideFlags: 0
@@ -359,7 +359,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4749077989974211639}
-  m_Mesh: {fileID: -5116689342457180026, guid: 9dc363c0b9cc39440acfbafb70fc60ab, type: 3}
+  m_Mesh: {fileID: 2243327292825405015, guid: 9dc363c0b9cc39440acfbafb70fc60ab, type: 3}
 --- !u!23 &1388887572615956784
 MeshRenderer:
   m_ObjectHideFlags: 0
