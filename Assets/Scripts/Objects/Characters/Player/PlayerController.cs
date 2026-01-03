@@ -1,31 +1,67 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using TMPro;
-using System.Collections.Generic;
-using System;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
-
+    private enum Weight
+    {
+        NORMAL,
+        HEAVY
+    }
 
     // Valeurs de configurations
 
-    public float baseAirSpeedForce = 10f;
-    public float baseAirDrag = 0.2f;
+    [Header("Heavy form attributes")]
+    [SerializeField]
+    private float heavyFormAirSpeedForce = 10f;
+    [SerializeField]
+    private float heavyFormAirDrag = 0.2f;
+    [SerializeField]
+    private float heavyFormGroundDrag = 1f;
+    [SerializeField]
+    private float heavyFormGroundSpeedForce = 20f;
+    [SerializeField]
+    private float heavyFormMass = 3f;
 
-    public float baseGroundDrag = 1f;
-    public float baseGroundSpeedForce = 20f;
+    [Header("Normal form attributes")]
+    [SerializeField]
+    private float normalFormAirSpeedForce = 10f;
+    [SerializeField]
+    private float normalFormAirDrag = 0.2f;
+    [SerializeField]
+    private float normalFormGroundDrag = 1f;
+    [SerializeField]
+    private float normalFormGroundSpeedForce = 20f;
+    [SerializeField]
+    private float normalFormMass = 1f;
+
+    [Header("Global attributes")]
+    [SerializeField]
+    private float jumpForce = 1000f;
+
+    [SerializeField]
+    private float speedForceWithSpeedPowerUp = 35f;
+    [SerializeField]
+    private int speedPowerDuration = 250;     // 5 secondes ( 50 * 5 avec 50 = nb frames /s)
 
 
-    public float speedForceWithSpeedPowerUp = 35f;
-    public int speedPowerDuration = 250;     // 5 secondes ( 50 * 5 avec 50 = nb frames /s)
+    [Header("Form change material set events")]
+    [SerializeField]
+    private UnityEvent MaterialSetNormalEvent = new();
+    [SerializeField]
+    private UnityEvent MaterialSetHeavyEvent = new();
 
+    // Private non-serializable fields
 
     // Peut changer en fonction de l'etat du perso (power-ups notamment)
     private float currentSpeedForce = 0f;
-    public float jumpForce = 1000f;
     private int speedPowerTimeRemaining = 0;  // 0 implique power up inactif
+
+    private Weight currWeight;
+
+    private Transform cameraTransform;  // Used to change input direction from the camera's rotation
 
     // Variables de changement de dimensions
     private Vector3 scaleChanging = new(0.2f, 0.2f, 0.2f);
@@ -37,19 +73,29 @@ public class PlayerController : MonoBehaviour
     private bool onGround = false;
     private RaycastHit groundRaycastHit = new();
 
+
+
+    private Rigidbody rigidBody; // Rigidbody of the player
+
+    // User input actions
+    private InputAction jumpAction;
+    private InputAction attackAction;
+    private InputAction debugToggleHeavyAction;
+
+
+    // Use for debug
     private Vector3 movementRotatedWithNormalDebug;
 
 
-    private enum Weight
-    {
-        NORMAL,
-        HEAVY
-    }
+    // Leftover from the roll-a-ball tutorial
 
-    private Weight weight;
 
-    // Rigidbody of the player.
-    private Rigidbody rigidBody;
+    private int count;     // Variable to keep track of collected "PickUp" objects.
+
+    // Movement along X and Y axes.
+    private float movementX;
+    private float movementY;
+
 
     // UI text component to display count of "PickUp" objects collected.
     //public TextMeshProUGUI countText;
@@ -57,23 +103,6 @@ public class PlayerController : MonoBehaviour
     // UI object to display winning text.
     //public GameObject winTextObject;
 
-    private Transform cameraTransform;
-
-    private InputAction jumpAction;
-    private InputAction attackAction;
-    private InputAction debugToggleHeavyAction;
-
-    // Variable to keep track of collected "PickUp" objects.
-    private int count;
-
-    // Movement along X and Y axes.
-    private float movementX;
-    private float movementY;
-
-    public Renderer bodyMeshRenderer;
-
-    public Material materialBodyNormal;
-    public Material materialBodyHeavy;
 
     // Start is called before the first frame update.
     void Start()
@@ -100,33 +129,9 @@ public class PlayerController : MonoBehaviour
 
         movementRotatedWithNormalDebug = transform.position;
 
-        weight = Weight.NORMAL;
-        RetrieveBodyRendererFromCode();
+        currWeight = Weight.NORMAL;
     }
 
-
-    //TODO: trouver un moyen de changer le materiaux de kirby en jeu
-    private void RetrieveBodyRendererFromCode()
-    {
-        
-        Renderer[] childrenRenderers = GetComponentsInChildren<Renderer>();
-
-        // Cherche le MeshRenderer dont le nom de l'objet associe est "KirbyBody"
-        for (int index = 0; index < childrenRenderers.Length; index++)
-        {
-            GameObject childObject = transform.GetChild(index).gameObject;
-            if (childObject.name.StartsWith("KirbyBody"))
-            {
-                bodyMeshRenderer = childObject.GetComponent<Renderer>();
-                Debug.Log("Kirby object for body found, name : " + bodyMeshRenderer.gameObject.name);
-                return;
-            }
-
-        }
-        Debug.LogError("Echec init obj Kirby : L'objet Kirby n'a pas d'objet enfant nomme 'KirbyBody'.");
-        Destroy(this);
-
-    }
 
 
     // This function is called when a move input is detected.
@@ -188,7 +193,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            rigidBody.AddForce(movement * baseAirSpeedForce);
+            rigidBody.AddForce(movement * normalFormAirSpeedForce);
         }
     }
 
@@ -197,13 +202,13 @@ public class PlayerController : MonoBehaviour
     {
         if (onGround)
         {
-            rigidBody.drag = baseGroundDrag;
-            currentSpeedForce = baseGroundSpeedForce;
+            rigidBody.drag = normalFormGroundDrag;
+            currentSpeedForce = normalFormGroundSpeedForce;
         }
         else
         {
-            rigidBody.drag = baseAirDrag;
-            currentSpeedForce = baseAirSpeedForce;
+            rigidBody.drag = normalFormAirDrag;
+            currentSpeedForce = normalFormAirSpeedForce;
         }
     }
 
@@ -221,7 +226,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            currentSpeedForce = baseGroundSpeedForce;
+            currentSpeedForce = normalFormGroundSpeedForce;
         }
     }
 
@@ -304,26 +309,23 @@ public class PlayerController : MonoBehaviour
     {
         if (debugToggleHeavyAction.WasPressedThisFrame())
         {
-            Debug.Log("DebugToggleHeavyAction pressed");
             ToggleWeight();
         }
     }
 
     private void ToggleWeight()
     {
-        if (weight == Weight.NORMAL)
+        if (currWeight == Weight.NORMAL)
         {
-            for(int i = 0; i < bodyMeshRenderer.materials.Length; i++)
-            {
-             bodyMeshRenderer.materials[i] = materialBodyHeavy;    
-            }
-            
-            weight = Weight.HEAVY;
+            Debug.Log("Set to heavy form");
+            MaterialSetHeavyEvent?.Invoke();
+            currWeight = Weight.HEAVY;
         }
         else
         {
-            bodyMeshRenderer.materials[0] = materialBodyNormal;
-            weight = Weight.NORMAL;
+            Debug.Log("Set to normal form");
+            MaterialSetNormalEvent?.Invoke();
+            currWeight = Weight.NORMAL;
         }
     }
 

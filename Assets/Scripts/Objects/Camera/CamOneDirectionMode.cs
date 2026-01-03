@@ -11,7 +11,7 @@ public class CamOneDirectionMode : MonoBehaviour
     [Range(2, 20)]
     public float camDistRelToTrackedObjectSmoothPos;
 
-    [Range(2, 20)]
+    [Range(0, 20)]
     public float camHeightRelToTrackedObejctSmoothPos;
 
 

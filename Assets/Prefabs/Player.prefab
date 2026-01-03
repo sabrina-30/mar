@@ -94,6 +94,7 @@ GameObject:
   - component: {fileID: 6820140948962407395}
   - component: {fileID: 1440239965128819017}
   - component: {fileID: 8506110228488537062}
+  - component: {fileID: 6157513644399152411}
   m_Layer: 0
   m_Name: KirbyBody
   m_TagString: Untagged
@@ -167,6 +168,24 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6157513644399152411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863990917777755469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5a037062f8bbd24ea9226d1ffb4be20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialsNormalForm:
+  - {fileID: 2100000, guid: 01160fda738696345b948c5ffbdf16d5, type: 2}
+  - {fileID: 2100000, guid: 952b26237d325a84f90b2211aa35ab0d, type: 2}
+  materialsHeavyForm:
+  - {fileID: 2100000, guid: 9bc11635907dbd64e90ac06abf09bc5b, type: 2}
+  - {fileID: 2100000, guid: c03f5ac31f41216408354776eb3581bf, type: 2}
 --- !u!1 &3176959431672031480
 GameObject:
   m_ObjectHideFlags: 0
@@ -303,10 +322,37 @@ MonoBehaviour:
   baseGroundSpeedForce: 20
   speedForceWithSpeedPowerUp: 35
   speedPowerDuration: 250
+  MaterialSetNormalEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6157513644399152411}
+        m_TargetAssemblyTypeName: MaterialUpdate, ad_Player
+        m_MethodName: SetMaterialNormalForm
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  MaterialSetHeavyEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6157513644399152411}
+        m_TargetAssemblyTypeName: MaterialUpdate, ad_Player
+        m_MethodName: SetMaterialHeavyForm
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   jumpForce: 600
-  bodyMeshRenderer: {fileID: 8506110228488537062}
-  materialBodyNormal: {fileID: 2100000, guid: 01160fda738696345b948c5ffbdf16d5, type: 2}
-  materialBodyHeavy: {fileID: 2100000, guid: 9bc11635907dbd64e90ac06abf09bc5b, type: 2}
 --- !u!75 &1197450041267823030
 ConstantForce:
   m_ObjectHideFlags: 0
