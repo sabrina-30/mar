@@ -103,6 +103,8 @@ public class PlayerController : MonoBehaviour
     // UI object to display winning text.
     //public GameObject winTextObject;
 
+// Actions
+    public InputActionAsset actions;
 
     // Start is called before the first frame update.
     void Start()
@@ -123,9 +125,9 @@ public class PlayerController : MonoBehaviour
         // Initially set the win text to be inactive.
         // winTextObject.SetActive(false);
 
-        jumpAction = InputSystem.actions.FindAction("Jump");
-        attackAction = InputSystem.actions.FindAction("Attack");
-        debugToggleHeavyAction = InputSystem.actions.FindAction("DebugToggleHeavy");
+        jumpAction = actions.FindActionMap("Player").FindAction("Jump");
+        attackAction = actions.FindActionMap("Player").FindAction("Attack");
+        debugToggleHeavyAction = actions.FindActionMap("Player").FindAction("DebugToggleHeavy");
 
         movementRotatedWithNormalDebug = transform.position;
 
